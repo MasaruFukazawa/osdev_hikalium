@@ -3,34 +3,30 @@
 #![feature(offset_of)] // offset_of!マクロを有効化（nightly限定機能、構造体レイアウト検証に使用）
 
 use core::panic::PanicInfo; // パニックハンドラの引数型（#[panic_handler]で使用）
+use core::time::Duration;
 
 use wasabi::error;
-
-use wasabi::graphics::draw_test_pattern;
-use wasabi::graphics::fill_rect;
-use wasabi::graphics::Bitmap;
-
+use wasabi::executor::Executor;
+use wasabi::executor::Task;
+use wasabi::executor::TimeoutFuture;
+use wasabi::hpet::global_timestamp;
 use wasabi::info;
-
+use wasabi::init::init_allocator;
 use wasabi::init::init_basic_runtime;
+use wasabi::init::init_display;
+use wasabi::init::init_hpet;
 use wasabi::init::init_paging;
-
 use wasabi::print::hexdump;
+use wasabi::print::set_global_vram;
 use wasabi::println;
-
 use wasabi::qemu::exit_qemu;
 use wasabi::qemu::QemuExitCode;
-
 use wasabi::uefi::init_vram;
 use wasabi::uefi::locate_loaded_image_protocal;
 use wasabi::uefi::EfiHandle;
-use wasabi::uefi::EfiMemoryType;
 use wasabi::uefi::EfiSystemTable;
-
 use wasabi::warn;
-
 use wasabi::x86::init_exceptions;
-use wasabi::x86::trigger_debug_interrupt;
 
 // ---------------------------------------------------------------------------
 // ヘルパー関数
@@ -66,65 +62,45 @@ fn efi_main(image_handle: EfiHandle, efi_system_table: &EfiSystemTable) {
     hexdump(efi_system_table);
 
     let mut vram = init_vram(efi_system_table).expect("init_vram failed");
-    let vw = vram.width();
-    let vh = vram.height();
 
-    fill_rect(&mut vram, 0x000000, 0, 0, vw, vh).expect("fill_rect failed");
+    init_display(&mut vram);
+    set_global_vram(vram);
 
-    draw_test_pattern(&mut vram);
+    let acpi = efi_system_table.acpi_table().expect("ACPI table not found");
 
     let memory_map = init_basic_runtime(image_handle, efi_system_table);
-    let mut total_memory_pages = 0;
 
-    for e in memory_map.iter() {
-        if e.memory_type() != EfiMemoryType::CONVENTIONAL_MEMORY {
-            continue;
-        }
+    info!("Hello, Non-UEFI world !");
 
-        total_memory_pages += e.number_of_pages();
-
-        println!("{e:?}");
-    }
-
-    let total_memory_size_mib = total_memory_pages * 4096 / 1024 / 1024;
-
-    println!("Total: {total_memory_pages} pages = {total_memory_size_mib} Mib");
-    println!("Hello, Non-UEFI world !");
-
-    let cr3 = wasabi::x86::read_cr3();
-
-    println!("cr3 = {cr3:#p}");
-
-    let t = Some(unsafe { &*cr3 });
-    println!("{t:?}");
-
-    let t = t.and_then(|t| t.next_level(0));
-    println!("{t:?}");
-
-    let t = t.and_then(|t| t.next_level(0));
-    println!("{t:?}");
-
-    let t = t.and_then(|t| t.next_level(0));
-    println!("{t:?}");
+    init_allocator(&memory_map);
 
     let (_gdt, _idt) = init_exceptions();
-    info!("Exception initialized!");
-
-    trigger_debug_interrupt();
-
-    info!("Execution continued");
 
     init_paging(&memory_map);
+    init_hpet(acpi);
 
-    info!("Now we are using our own page tables!");
+    let t0 = global_timestamp();
 
-    info!("Reading from memory address 0...");
+    let task1 = Task::new(async move {
+        for i in 100..=103 {
+            info!("{i} hpet.main_counter = {:?}", global_timestamp() - t0);
+            TimeoutFuture::new(Duration::from_secs(1)).await;
+        }
+        Ok(())
+    });
 
-    #[allow(clippy::zero_ptr)]
-    #[allow(deref_nullptr)]
-    let value_at_zero = unsafe { *(0 as *const u8) };
-    info!("value_at_zero = {value_at_zero}");
-    
+    let task2 = Task::new(async move {
+        for i in 200..=203 {
+            info!("{i} hpet.main_counter = {:?}", global_timestamp() - t0);
+            TimeoutFuture::new(Duration::from_secs(1)).await;
+        }
+        Ok(())
+    });
 
-    exit_qemu(QemuExitCode::Success);
+    let mut executor = Executor::new();
+
+    executor.enqueue(task1);
+    executor.enqueue(task2);
+
+    Executor::run(executor)
 }
