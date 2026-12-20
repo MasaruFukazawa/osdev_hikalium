@@ -9,9 +9,9 @@ efi_system_table: 0x00000000bf9ee018
 
 image_base: 0x00000000BE303000
 image_size: 0x000000000007B000
-[INFO] src/main.rs:58 : info
-[WARN] src/main.rs:59 : warn
-[ERROR] src/main.rs:60 : error
+[INFO] src/main.rs:59 : info
+[WARN] src/main.rs:60 : warn
+[ERROR] src/main.rs:61 : error
 00000000: 49 42 49 20 53 59 53 54 46 00 02 00 78 00 00 00 |IBI SYSTF...x...|00000010: F8 EB 8B D5 00 00 00 00 18 D8 92 BF 00 00 00 00 |................|00000020: 00 00 01 00 00 00 00 00 18 CE D8 BE 00 00 00 00 |................|00000030: 50 C2 D1 BE 00 00 00 00 18 BF D8 BE 00 00 00 00 |P...............|00000040: 90 C6 D1 BE 00 00 00 00 18 B3 D8 BE 00 00 00 00 |................|00000050: F0 C0 D1 BE 00 00 00 00 98 EB 9E BF 00 00 00 00 |................|00000060: 40 01 ED BF 00 00 00 00 0B 00 00 00 00 00 00 00 |@...............|00000070: 98 EC 9E BF 00 00 00 00                         |........|Hello, Non-UEFI world !
 [INFO] src/init.rs:99 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 4096, virtual_start: 0, number_of_pages: 159, attribute: 15 }
 [INFO] src/init.rs:99 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 1048576, virtual_start: 0, number_of_pages: 1792, attribute: 15 }
@@ -31,13 +31,13 @@ image_size: 0x000000000007B000
 [INFO] src/x86.rs:774: Loading IDT: IdtrParameters { limit: 4096, base: 0x13ff7ee00 }
 [INFO] src/init.rs:84 : HPET is at 0x00000000fed00000
 [INFO] src/executor.rs:102: Executor starts running...
-[INFO] src/main.rs:84 : 100 hpet.main_counter = 27.35937ms
-[INFO] src/main.rs:92 : 200 hpet.main_counter = 36.51445ms
-[INFO] src/main.rs:84 : 101 hpet.main_counter = 1.03629316s
-[INFO] src/main.rs:92 : 201 hpet.main_counter = 1.04139362s
-[INFO] src/main.rs:84 : 102 hpet.main_counter = 2.0391985s
-[INFO] src/main.rs:92 : 202 hpet.main_counter = 2.04634504s
-[INFO] src/main.rs:84 : 103 hpet.main_counter = 3.04637721s
-[INFO] src/main.rs:92 : 203 hpet.main_counter = 3.05933637s
-[INFO] src/executor.rs:112: Task completed: Task(src/main.rs:82): Ok(())
-[INFO] src/executor.rs:112: Task completed: Task(src/main.rs:90): Ok(())
+[INFO] src/main.rs:86 : 100 hpet.main_counter = 36.15442ms
+[INFO] src/main.rs:94 : 200 hpet.main_counter = 65.99592ms
+[INFO] src/main.rs:86 : 101 hpet.main_counter = 1.06574088s
+[INFO] src/main.rs:94 : 201 hpet.main_counter = 1.13852513s
+[INFO] src/main.rs:86 : 102 hpet.main_counter = 2.10910371s
+[INFO] src/main.rs:94 : 202 hpet.main_counter = 2.14731201s
+[INFO] src/main.rs:86 : 103 hpet.main_counter = 3.11294217s
+[INFO] src/main.rs:94 : 203 hpet.main_counter = 3.17148201s
+[INFO] src/executor.rs:112: Task completed: Task(src/main.rs:84): Ok(())
+[INFO] src/executor.rs:112: Task completed: Task(src/main.rs:92): Ok(())

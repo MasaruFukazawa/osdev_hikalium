@@ -1,9 +1,7 @@
 use crate::acpi::AcpiRsdpStruct;
-use crate::graphics::draw_font_fg;
 use crate::graphics::Bitmap;
 use crate::result::Result;
 
-use core::fmt;
 use core::mem::offset_of;
 use core::mem::size_of;
 use core::ptr::null_mut;
@@ -386,45 +384,6 @@ pub fn init_vram(efi_system_table: &EfiSystemTable) -> Result<VramBufferInfo> {
         height: gp.mode.info.vertical_resolution as i64,
         pixels_per_line: gp.mode.info.pixels_per_scan_line as i64,
     })
-}
-
-// ---------------------------------------------------------------------------
-// テキスト出力
-// ---------------------------------------------------------------------------
-
-pub struct VramTextWriter<'a> {
-    vram: &'a mut VramBufferInfo,
-    cursor_x: i64,
-    cursor_y: i64,
-}
-
-impl<'a> VramTextWriter<'a> {
-    /// 描画先のVRAMを受け取り、カーソルを左上(0, 0)に置いた状態で生成する。
-    pub fn new(vram: &'a mut VramBufferInfo) -> Self {
-        Self {
-            vram,
-            cursor_x: 0,
-            cursor_y: 0,
-        }
-    }
-}
-
-impl fmt::Write for VramTextWriter<'_> {
-    /// 文字列をVRAM上にカーソル位置から描画する（write!/writeln!マクロから呼ばれる）。
-    /// '\n'なら改行（カーソルを左端に戻し、yを16px進める）。
-    /// それ以外は白色で1文字描画し、カーソルを8px右へ進める。
-    fn write_str(&mut self, s: &str) -> fmt::Result {
-        for c in s.chars() {
-            if c == '\n' {
-                self.cursor_y += 16;
-                self.cursor_x = 0;
-                continue;
-            }
-            draw_font_fg(self.vram, self.cursor_x, self.cursor_y, 0xffffff, c);
-            self.cursor_x += 8
-        }
-        Ok(())
-    }
 }
 
 /// UEFIブートサービスを終了し、OS側がメモリ等の制御を引き継ぐ。
