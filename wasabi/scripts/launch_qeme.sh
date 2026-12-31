@@ -19,6 +19,7 @@ mkdir -p log
 qemu-system-x86_64 \
     -m 4G \
     -bios 3rd_party/ovmf/RELEASEX64_OVMF.fd \
+    -machine q35 \
     -drive format=raw,file=fat:rw:mnt \
     -device isa-debug-exit,iobase=0x4,iosize=0x04 \
     -chardev stdio,id=char_com1,mux=on,logfile=log/com1.txt \
