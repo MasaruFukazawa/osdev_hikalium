@@ -127,7 +127,7 @@ struct ConfigRegisters<T> {
 
 impl<T> ConfigRegisters<T> {
     fn read(ecm_base: *mut T, byte_offset: usize) -> Result<T> {
-        if (0..256).contains(&byte_offset) || byte_offset % size_of::<T>() != 0 {
+        if !(0..256).contains(&byte_offset) || byte_offset % size_of::<T>() != 0 {
             Err("PCI ConfigRegisters read out of range")
         } else {
             unsafe { Ok(read_volatile(ecm_base.add(byte_offset / size_of::<T>()))) }

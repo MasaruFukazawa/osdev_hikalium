@@ -6,4 +6,6 @@ services:
     container_name: rust_ubuntu
     volumes:
       - ./wasabi:/wasabi
+    ports:
+      - "2345:2345"
     tty: true
