@@ -30,7 +30,7 @@ cargo-test:
 	docker exec rust_ubuntu bash -c "cd /wasabi && cargo test"
 
 cargo-run:
-	docker exec rust_ubuntu bash -c "cd /wasabi && cargo run"
+	docker exec -it rust_ubuntu bash -c "cd /wasabi && cargo run"
 
 cargo-build:
 	docker exec rust_ubuntu bash -c "cd /wasabi && cargo build --target x86_64-unknown-uefi"

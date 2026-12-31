@@ -1,8 +1,19 @@
+use crate::graphics::BitmapTextWriter;
+use crate::mutex::Mutex;
 use crate::serial::SerialPort;
+use crate::uefi::VramBufferInfo;
 
 use core::fmt;
 use core::mem::size_of;
 use core::slice;
+
+static GLOBAL_VRAM_WRITER: Mutex<Option<BitmapTextWriter<VramBufferInfo>>> = Mutex::new(None);
+
+pub fn set_global_vram(vram: VramBufferInfo) {
+    assert!(GLOBAL_VRAM_WRITER.lock().is_none());
+    let w = BitmapTextWriter::new(vram);
+    *GLOBAL_VRAM_WRITER.lock() = Some(w);
+}
 
 /// `print!` 等の各マクロから呼ばれる出力本体。
 /// `format_args!` で組み立てた `fmt::Arguments` を、毎回 COM1 用の `SerialPort` を
@@ -10,6 +21,10 @@ use core::slice;
 pub fn global_print(args: fmt::Arguments) {
     let mut writer = SerialPort::default();
     fmt::write(&mut writer, args).unwrap();
+
+    if let Some(w) = &mut *GLOBAL_VRAM_WRITER.lock() {
+        fmt::write(w, args).expect("Failed to write to GLOBAL_VRAM_WRITER");
+    }
 }
 
 /// シリアルへ整形出力する基本マクロ。改行は付与しない。
