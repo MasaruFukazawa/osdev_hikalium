@@ -3,7 +3,7 @@ BdsDxe: loading Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1
 BdsDxe: starting Boot0002 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
 Booting WasabiOS ... 
 
-image_handle: 0x000000007E3C7718
+image_handle: 0x000000007EBBAB98
 
 efi_system_table: 0x000000007f9ee018
 
@@ -18,16 +18,16 @@ image_size: 0x0000000000080000
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 8421376, virtual_start: 0, number_of_pages: 3, attribute: 15 }
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 8437760, virtual_start: 0, number_of_pages: 4, attribute: 15 }
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 22020096, virtual_start: 0, number_of_pages: 502326, attribute: 15 }
-[INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 2079678464, virtual_start: 0, number_of_pages: 9079, attribute: 15 }
-[INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 2119188480, virtual_start: 0, number_of_pages: 1, attribute: 15 }
+[INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 2079678464, virtual_start: 0, number_of_pages: 9077, attribute: 15 }
+[INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 2119163904, virtual_start: 0, number_of_pages: 3, attribute: 15 }
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 2145386496, virtual_start: 0, number_of_pages: 154, attribute: 15 }
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 4294967296, virtual_start: 0, number_of_pages: 262144, attribute: 15 }
 [INFO] src/init.rs:98 : EfiMemoryDescriptor { memory_type: CONVENTIONAL_MEMORY, physical_start: 5369233408, virtual_start: 0, number_of_pages: 262016, attribute: 15 }
 [INFO] src/init.rs:103: Total: 1037678 pages = 4053 MiB
-[INFO] src/x86.rs:834: TSS64 created @ 0x17FF7FE80
-[INFO] src/x86.rs:919: Loading GDT @ 0x000000017FF7FE20
-[INFO] src/x86.rs:925: Loading TSS ( selector = 0x18 )
-[INFO] src/x86.rs:776: Loading IDT: IdtrParameters { limit: 4096, base: 0x17ff7ee00 }
+[INFO] src/x86.rs:849: TSS64 created @ 0x17FF7FE80
+[INFO] src/x86.rs:934: Loading GDT @ 0x000000017FF7FE20
+[INFO] src/x86.rs:940: Loading TSS ( selector = 0x18 )
+[INFO] src/x86.rs:791: Loading IDT: IdtrParameters { limit: 4096, base: 0x17ff7ee00 }
 [INFO] src/init.rs:83 : HPET is at 0x00000000fed00000
 [INFO] src/init.rs:119: ECAM: Bus [0..=255] is mapped at 0xB0000000
 [INFO] src/pci.rs:177: (vendor: 0x8086, device: 0x29C0)
@@ -39,29 +39,52 @@ image_size: 0x0000000000080000
 [INFO] src/pci.rs:177: (vendor: 0x8086, device: 0x2930)
 [INFO] src/executor.rs:191: Starting global executor loop
 [INFO] src/executor.rs:103: Executor starts running...
-[INFO] src/main.rs:89 : 100 hpet.main_counter = 11.48317ms
-[INFO] src/main.rs:97 : 200 hpet.main_counter = 16.83604ms
+[INFO] src/main.rs:89 : 100 hpet.main_counter = 9.59171ms
+[INFO] src/main.rs:97 : 200 hpet.main_counter = 14.47863ms
 [INFO] src/main.rs:112: Started to monitor serial port
-[INFO] src/main.rs:89 : 101 hpet.main_counter = 1.0165525s
-[INFO] src/main.rs:89 : 102 hpet.main_counter = 2.02172475s
-[INFO] src/main.rs:97 : 201 hpet.main_counter = 2.02590109s
-[INFO] src/main.rs:89 : 103 hpet.main_counter = 3.02588171s
-[INFO] src/main.rs:97 : 202 hpet.main_counter = 4.02954775s
+[INFO] src/main.rs:89 : 101 hpet.main_counter = 1.01424754s
+[INFO] src/main.rs:89 : 102 hpet.main_counter = 2.01787084s
+[INFO] src/main.rs:97 : 201 hpet.main_counter = 2.02212617s
+[INFO] src/main.rs:89 : 103 hpet.main_counter = 3.02213192s
+[INFO] src/main.rs:97 : 202 hpet.main_counter = 4.02590463s
 [INFO] src/executor.rs:113: Task completed: Task(src/main.rs:123): Ok(())
-[INFO] src/main.rs:97 : 203 hpet.main_counter = 6.03473392s
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 006B = Some('k')
+[INFO] src/main.rs:97 : 203 hpet.main_counter = 6.03048838s
+[INFO] src/main.rs:117: serial input: 006B = Some('k')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 0064 = Some('d')
+[INFO] src/main.rs:117: serial input: 0073 = Some('s')
+[INFO] src/main.rs:117: serial input: 0066 = Some('f')
+[INFO] src/main.rs:117: serial input: 0061 = Some('a')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 0064 = Some('d')
+[INFO] src/main.rs:117: serial input: 0066 = Some('f')
+[INFO] src/main.rs:117: serial input: 0061 = Some('a')
+[INFO] src/main.rs:117: serial input: 0068 = Some('h')
+[INFO] src/main.rs:117: serial input: 0065 = Some('e')
+[INFO] src/main.rs:117: serial input: 0061 = Some('a')
 [INFO] src/executor.rs:113: Task completed: Task(src/main.rs:124): Ok(())
-[INFO] src/main.rs:117: serial input: 0073 = Some('s')
-[INFO] src/main.rs:117: serial input: 0073 = Some('s')
-[INFO] src/main.rs:117: serial input: 0073 = Some('s')
-[INFO] src/main.rs:117: serial input: 0066 = Some('f')
+[INFO] src/main.rs:117: serial input: 0068 = Some('h')
+[INFO] src/main.rs:117: serial input: 0065 = Some('e')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 007F = Some('\u{7f}')
+[INFO] src/main.rs:117: serial input: 007F = Some('\u{7f}')
+[INFO] src/main.rs:117: serial input: 0068 = Some('h')
+[INFO] src/main.rs:117: serial input: 0065 = Some('e')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 0077 = Some('w')
+[INFO] src/main.rs:117: serial input: 007F = Some('\u{7f}')
+[INFO] src/main.rs:117: serial input: 0077 = Some('w')
+[INFO] src/main.rs:117: serial input: 006F = Some('o')
+[INFO] src/main.rs:117: serial input: 0072 = Some('r')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
+[INFO] src/main.rs:117: serial input: 006B = Some('k')
 [INFO] src/main.rs:117: serial input: 0064 = Some('d')
-[INFO] src/main.rs:117: serial input: 0061 = Some('a')
+[INFO] src/main.rs:117: serial input: 0077 = Some('w')
+[INFO] src/main.rs:117: serial input: 006F = Some('o')
+[INFO] src/main.rs:117: serial input: 0072 = Some('r')
+[INFO] src/main.rs:117: serial input: 006C = Some('l')
 [INFO] src/main.rs:117: serial input: 0064 = Some('d')
-[INFO] src/main.rs:117: serial input: 0066 = Some('f')
-[INFO] src/main.rs:117: serial input: 0061 = Some('a')
-[INFO] src/main.rs:117: serial input: 0073 = Some('s')
-[INFO] src/main.rs:117: serial input: 0066 = Some('f')
-[INFO] src/main.rs:117: serial input: 0064 = Some('d')
-[INFO] src/main.rs:117: serial input: 0061 = Some('a')
-[INFO] src/main.rs:117: serial input: 0073 = Some('s')
-[INFO] src/main.rs:117: serial input: 0066 = Some('f')
+[INFO] src/main.rs:117: serial input: 002E = Some('.')
